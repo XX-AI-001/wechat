@@ -1,0 +1,18 @@
+{
+  "id": "wechat-draft",
+  "skills": ["./skills"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "appId": {
+        "type": "string",
+        "description": "WeChat Official Account AppID"
+      },
+      "appSecret": {
+        "type": "string",
+        "description": "WeChat Official Account AppSecret"
+      }
+    }
+  }
+}

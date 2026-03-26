@@ -1,0 +1,14 @@
+{
+  "name": "@openclaw/wechat-draft",
+  "version": "0.1.0",
+  "description": "WeChat Official Account draft management plugin",
+  "type": "module",
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.48"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
