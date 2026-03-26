@@ -106,6 +106,49 @@ export WECHATOFFICIALACCOUNT_APPSECRET="你的AppSecret"
 3. 复制 AppID 和 AppSecret
 4. 确保服务器 IP 已添加到白名单
 
+## IP 白名单配置
+
+本插件通过代理服务器访问微信 API，需要在微信公众号后台配置 IP 白名单。
+
+### 方式一：使用公共代理（推荐）
+
+将 `mp.weixin.xx.sn.cn` 对应的 IP 地址添加到微信公众号 IP 白名单：
+
+```bash
+# 查询域名对应的 IP
+ping mp.weixin.xx.sn.cn
+# 或
+nslookup mp.weixin.xx.sn.cn
+```
+
+### 方式二：自建代理服务器
+
+如果需要独立部署，可以自行搭建 Nginx 代理：
+
+```nginx
+server {
+    listen 28082;
+    server_name your-domain.com;
+
+    location /weixin/ {
+        proxy_pass https://api.weixin.qq.com/;
+        proxy_ssl_server_name on;
+        proxy_set_header Host api.weixin.qq.com;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}
+```
+
+然后修改 `src/wechat.ts` 中的代理配置：
+
+```typescript
+const PROXY_HOST = "your-domain.com";
+const PROXY_PORT = 28082;
+const PROXY_PATH = "/weixin";
+```
+
+> ⚠️ **注意**：自建服务器需要将服务器公网 IP 添加到微信公众号 IP 白名单。
+
 ## 项目结构
 
 ```
